@@ -41,7 +41,14 @@ I love using **TypeScript** across the stack. I automate repetitive tasks with *
   <img src="./assets/streak.svg" width="420" alt="GitHub contributions, current streak and longest streak">
 </p>
 
-<!-- stats:languages -->
+<details>
+<summary>Languages in my public repositories</summary>
+
+<p align="center">
+  <img src="./assets/languages.svg" width="420" alt="Language breakdown by code size across public repositories">
+</p>
+
+</details>
 
 <!--START_SECTION:waka-->
 <!--END_SECTION:waka-->
