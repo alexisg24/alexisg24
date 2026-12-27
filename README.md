@@ -10,6 +10,8 @@
 
 **Hey, how’s it going? 👋** I’m Alexis. I build business software, from **ERP and CRM systems** to **mobile apps**.
 
+I also work on hospital information systems, where I build HL7 interfaces, handle TCP communication, and integrate cloud services and fingerprint readers.
+
 **Go** is my go-to for backend work, and I’m still learning it. I use it for fun on side projects like **Scoutapp**. Together, they’ve processed **over 100 million records**, and I’ve enjoyed optimizing the code that handles that data.
 
 I love using **TypeScript** across the stack. I automate repetitive tasks with **Go and Python scripts**, and lately I’ve been experimenting with **AI agents**.
