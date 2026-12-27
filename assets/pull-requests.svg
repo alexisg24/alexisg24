@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 185" width="420" height="185" data-count="926" role="img">
+<title>926 pull requests created, 907 merged, 6 open, 13 closed without merging</title>
+<rect x=".5" y=".5" width="419" height="184" rx="12" fill="#0C1D24" stroke="#224152"/>
+<g font-family="Segoe UI, Ubuntu, Arial, sans-serif">
+<g transform="translate(23 21)" fill="none" stroke="#70DCFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="3" cy="3" r="2.4"/><circle cx="3" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/>
+<path d="M3 5.5v8M16 13.5V7q0-4-4-4H9m3-3L9 3l3 3"/></g>
+<text x="52" y="37" fill="#70DCFF" font-size="18" font-weight="700">Pull requests</text>
+<text x="21" y="83" fill="#FFFFFF" font-size="44" font-weight="700">926</text>
+<text x="23" y="105" fill="#AFCAD8" font-size="13">All time · Public and private</text>
+<circle cx="346" cy="65" r="42" fill="none" stroke="#2D4751" stroke-width="5"/>
+<circle cx="346" cy="65" r="42" fill="none" stroke="#ABEF62" stroke-width="5" pathLength="100" stroke-dasharray="97.9482 100" transform="rotate(-90 346 65)"/>
+<g text-anchor="middle">
+<text x="346" y="64" fill="#F6FDFF" font-size="20" font-weight="700">97.9%</text>
+<text x="346" y="81" fill="#ABEF62" font-size="12">merged</text>
+</g>
+<path d="M22 121H398" stroke="#224152"/>
+<circle cx="26" cy="145" r="4" fill="#B6F76C"/><text x="37" y="150" font-size="14" fill="#C4D6E1">Merged<tspan dx="6" fill="#F6FDFF" font-weight="700">907</tspan></text>
+<circle cx="165" cy="145" r="4" fill="#65DDF5"/><text x="176" y="150" font-size="14" fill="#C4D6E1">Open<tspan dx="6" fill="#F6FDFF" font-weight="700">6</tspan></text>
+<circle cx="277" cy="145" r="4" fill="#FFB580"/><text x="288" y="150" font-size="14" fill="#C4D6E1">Closed<tspan dx="6" fill="#F6FDFF" font-weight="700">13</tspan></text>
+</g>
+</svg>

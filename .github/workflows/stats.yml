@@ -1,0 +1,83 @@
+name: GitHub activity
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/stats.yml
+      - .github/profile/cards.py
+      - .github/profile/pull_requests.py
+
+permissions:
+  contents: read
+
+concurrency: profile-activity
+
+jobs:
+  public:
+    if: github.repository == 'alexisg24/alexisg24' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      streak: ${{ steps.export.outputs.streak }}
+      languages: ${{ steps.export.outputs.languages }}
+    steps:
+      - name: Generate contribution streak
+        uses: DenverCoder1/github-readme-streak-stats@125aaaf200620410446ebfa51897fca3607e04fd # v1
+        continue-on-error: true
+        with:
+          options: 'user=alexisg24&hide_border=false&border_radius=12&card_width=420&card_height=185&background=0C1D24&border=224152&stroke=224152&ring=ABEF62&fire=ABEF62&currStreakNum=FFFFFF&currStreakLabel=ABEF62&sideNums=FFFFFF&sideLabels=70DCFF&dates=AFCAD8&disable_animations=true'
+          path: streak.svg
+          token: ${{ github.token }}
+      - name: Generate the public language breakdown
+        uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1
+        continue-on-error: true
+        with:
+          card: top-langs
+          options: 'username=alexisg24&layout=compact&langs_count=6&custom_title=Public%20languages&card_width=420&bg_color=0C1D24&border_color=224152&border_radius=12&title_color=70DCFF&text_color=E2EDF5&disable_animations=true'
+          path: languages.svg
+          token: ${{ github.token }}
+      - id: export
+        name: Pass only generated cards to a separate runner
+        run: |
+          for card in streak languages; do
+            if [ -s "$card.svg" ] && [ ! -L "$card.svg" ] && [ "$(wc -c < "$card.svg")" -lt 90000 ]; then
+              echo "$card=$(base64 -w0 "$card.svg")" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+  update:
+    if: ${{ !cancelled() && github.repository == 'alexisg24/alexisg24' && github.ref == 'refs/heads/main' }}
+    needs: public
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+      - name: Refresh aggregate pull request counts when configured
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: python3 .github/profile/pull_requests.py
+        continue-on-error: true
+      - name: Validate and update public cards
+        env:
+          STREAK_CARD: ${{ needs.public.outputs.streak }}
+          LANGUAGES_CARD: ${{ needs.public.outputs.languages }}
+        run: |
+          python3 .github/profile/cards.py
+          python3 .github/profile/profile.py
+      - name: Save changed statistics
+        run: |
+          git add -- README.md assets/pull-requests.svg assets/streak.svg
+          if [ -f assets/languages.svg ]; then git add -- assets/languages.svg; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs(profile): refresh activity cards'
+          git push origin HEAD:main

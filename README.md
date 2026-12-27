@@ -34,6 +34,18 @@ I love using **TypeScript** across the stack. I automate repetitive tasks with *
   </picture>
 </p>
 
+## GitHub activity
+
+<p align="center">
+  <img src="./assets/pull-requests.svg" width="420" alt="All-time pull requests across public and private repositories, grouped by status">
+  <img src="./assets/streak.svg" width="420" alt="GitHub contributions, current streak and longest streak">
+</p>
+
+<!-- stats:languages -->
+
+<!--START_SECTION:waka-->
+<!--END_SECTION:waka-->
+
 ## My stack
 
 <p>
