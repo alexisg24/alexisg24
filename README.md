@@ -17,7 +17,7 @@ I also work on hospital information systems, where I build HL7 interfaces, handl
 I love using **TypeScript** across the stack. I automate repetitive tasks with **Go and Python scripts**, and lately I’ve been experimenting with **AI agents**.
 
 <!-- quote:start -->
-> 💬 I’ll happily spend an afternoon figuring out how to save someone three clicks a day.
+> 💬 If the keyboard covers the save button, I’m not done yet.
 <!-- quote:end -->
 
 ## Achievements
